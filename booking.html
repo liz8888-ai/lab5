@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Tour - Registan Travel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="logo" href="index.html">Registan <span>Travel</span></a>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a class="current" href="booking.html" aria-current="page">Booking</a></li>
+                    <li><a class="btn-book" href="booking.html">Book now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h1>Book your tour</h1>
+            <p>Fill in the form and the total updates as you type.</p>
+        </section>
+
+        <div class="form-card">
+            <!-- novalidate: we show our own error messages with JavaScript -->
+            <form id="booking-form" novalidate>
+
+                <div class="form-group">
+                    <label class="required" for="full-name">Full name</label>
+                    <input type="text" id="full-name" name="fullName" autocomplete="name">
+                    <p class="error-message" id="name-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="email">Email address</label>
+                    <input type="text" id="email" name="email" autocomplete="email">
+                    <p class="error-message" id="email-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="tour">Tour</label>
+                    <select id="tour" name="tour">
+                        <option value="tashkent">Old Tashkent Walk - Tashkent, 1 day - $35</option>
+                        <option value="samarkand">Registan &amp; Gur-e-Amir - Samarkand, 2 days - $120</option>
+                        <option value="khiva">Khiva Itchan Kala - Khiva, 3 days - $210</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="required" for="travellers">Number of travellers (1 to 12)</label>
+                    <input type="number" id="travellers" name="travellers" min="1" max="12" value="1">
+                    <p class="error-message" id="travellers-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label for="travel-date">Travel date <span>(optional)</span></label>
+                    <input type="date" id="travel-date" name="travelDate">
+                    <p class="error-message" id="date-error"></p>
+                </div>
+
+                <!-- Live price box: filled in by js/main.js -->
+                <div class="price-summary" aria-live="polite">
+                    <p class="total-line" id="total-line"></p>
+                    <p class="discount-line" id="discount-line"></p>
+                    <p class="no-discount" id="no-discount"></p>
+                    <p class="final-line" id="final-line"></p>
+                </div>
+
+                <button class="btn btn-navy btn-submit" type="submit">Submit Booking</button>
+            </form>
+
+            <p class="confirmation" id="confirmation" role="status"></p>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>&copy; 2026 Registan <span>Travel</span>, Tashkent, Uzbekistan</p>
+        <p>Lab Work 5 Laziza 5001</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

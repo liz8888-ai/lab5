@@ -1,0 +1,521 @@
+
+/* border-box: width includes padding and border, so boxes never grow past their width */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding-top: 88px;           /* room for the fixed header (phone: logo row + menu row) */
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #222222;
+    background: #FAF6EE;
+}
+
+/* Group selector: one rule shared by all headings */
+h1,
+h2,
+h3 {
+    margin: 0 0 12px;
+    font-family: Georgia, serif;
+    line-height: 1.2;
+    color: #0B1F4B;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---------- 2. Fixed header and navigation (Flexbox) ---------- */
+
+.site-header {
+    position: fixed;             /* stays at the top while scrolling */
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;                /* keeps it above the page content */
+    background: #0B1F4B;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.header-inner {
+    display: flex;               /* logo on the left, navigation on the right */
+    flex-wrap: wrap;             /* on phones the menu wraps under the logo */
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 6px 16px;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo:link,
+.logo:visited {
+    color: #FFFFFF;
+}
+
+.logo span {                     /* <span> used to colour one word of the logo */
+    color: #E0A526;
+}
+
+nav {
+    width: 100%;                 /* phone: full-width row below the logo */
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 6px 12px;
+    border-bottom: 3px solid transparent;   /* space reserved for the gold indicator */
+    text-decoration: none;
+}
+
+/* LVHA order: Link, Visited, Hover, Active.
+   Hover must come AFTER link and visited, otherwise they override it. */
+nav a:link {
+    color: #FFFFFF;
+}
+
+nav a:visited {
+    color: #FFFFFF;
+}
+
+nav a:hover {
+    background: #E0A526;
+    color: #0B1F4B;
+}
+
+nav a:active {
+    background: #C48A12;
+    color: #0B1F4B;
+}
+
+/* Current page: gold bottom border */
+nav a.current {
+    border-bottom-color: #E0A526;
+}
+
+/* "Book now" button in the menu (same LVHA order, higher specificity) */
+nav a.btn-book {
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+nav a.btn-book:link {
+    background: #E0A526;
+    color: #0B1F4B;
+}
+
+nav a.btn-book:visited {
+    background: #E0A526;
+    color: #0B1F4B;
+}
+
+nav a.btn-book:hover {
+    background: #FFFFFF;
+    color: #0B1F4B;
+}
+
+nav a.btn-book:active {
+    background: #F3E3B5;
+    color: #0B1F4B;
+}
+
+/* ---------- 3. Buttons (used in the hero, cards and form) ---------- */
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 6px;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.1s, background 0.2s;
+}
+
+/* Pressed: the button shrinks slightly */
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-navy,
+.btn-navy:link,
+.btn-navy:visited {
+    background: #0B1F4B;
+    color: #FFFFFF;
+}
+
+.btn-navy:hover {
+    background: #E0A526;
+    color: #0B1F4B;
+}
+
+.btn-gold:link,
+.btn-gold:visited {
+    background: #E0A526;
+    color: #0B1F4B;
+}
+
+.btn-gold:hover {
+    background: #FFFFFF;
+}
+
+/* ---------- 4. Hero ---------- */
+
+.hero {
+    padding: 48px 16px;
+    text-align: center;
+    color: #FFFFFF;
+    background: linear-gradient(135deg, #0B1F4B 0%, #1C4A8F 100%);
+}
+
+.hero h1 {
+    color: #FFFFFF;
+    font-size: 2rem;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+/* ---------- 5. Tour cards ---------- */
+
+/* ID selector: the tours section (also leaves room for the fixed header when jumping to #tours) */
+#tours {
+    padding: 40px 0 48px;
+    scroll-margin-top: 100px;
+}
+
+#tours > .container > p {
+    margin: 0 0 24px;
+}
+
+/* Mobile first: one card per row */
+.tour-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+}
+
+.card {
+    position: relative;          /* the badge is positioned relative to THIS card */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #E3DCCB;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(11, 31, 75, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Subtle hover: the card rises slightly */
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(11, 31, 75, 0.25);
+}
+
+.card-visual {                   /* coloured box with an emoji instead of a photo */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    font-size: 3.5rem;
+}
+
+.visual-tashkent {
+    background: linear-gradient(135deg, #1C4A8F, #0B1F4B);
+}
+
+.visual-samarkand {
+    background: linear-gradient(135deg, #2A8C96, #12515C);
+}
+
+.visual-khiva {
+    background: linear-gradient(135deg, #C06A2B, #7A3B12);
+}
+
+/* The badge is absolute, so it sits in the top-right corner of the nearest positioned parent (.card) */
+.badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #E0A526;
+    color: #0B1F4B;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 16px;
+}
+
+.card-meta {
+    margin: 0 0 4px;
+    color: #555555;
+}
+
+.price {
+    margin: 8px 0 16px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0B1F4B;
+}
+
+.price span {
+    font-size: 0.9rem;
+    font-weight: normal;
+    color: #555555;
+}
+
+.card-body .btn {
+    margin-top: auto;            /* pushes the button to the bottom so all cards line up */
+}
+
+/* ---------- 6. Booking page ---------- */
+
+.page-title {
+    padding: 32px 16px 8px;
+    text-align: center;
+}
+
+.page-title p {
+    margin: 0;
+    color: #555555;
+}
+
+.form-card {
+    max-width: 640px;
+    margin: 24px auto 48px;
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E3DCCB;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(11, 31, 75, 0.15);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* Label sits ABOVE the field (display: block) */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #0B1F4B;
+}
+
+/* Red star added by CSS, not typed in the HTML */
+label.required::after {
+    content: " *";
+    color: #C0392B;
+}
+
+label span {
+    font-weight: normal;
+    color: #555555;
+}
+
+input,
+select {
+    width: 100%;                 /* fields fill their container */
+    padding: 10px 12px;
+    border: 2px solid #C9C2B0;
+    border-radius: 6px;
+    background: #FFFFFF;
+    font-family: Arial, sans-serif;
+    font-size: 1rem;
+}
+
+/* Clear, visible focus style (also helps keyboard users) */
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #0B1F4B;
+    box-shadow: 0 0 0 3px rgba(224, 165, 38, 0.7);
+}
+
+/* Field with an error: red border (written after :focus so it still shows when focused) */
+input.input-error,
+select.input-error {
+    border-color: #C0392B;
+    background: #FDF1EF;
+}
+
+.error-message {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #C0392B;
+}
+
+.error-message:empty {
+    display: none;               /* no empty gap when there is no error */
+}
+
+.price-summary {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: #FAF6EE;
+    border: 2px dashed #E0A526;
+    border-radius: 8px;
+}
+
+.price-summary p {
+    margin: 4px 0;
+}
+
+.price-summary p:empty {
+    display: none;
+}
+
+.total-line {
+    font-weight: bold;
+}
+
+.discount-line {
+    color: #1E7E34;
+    font-weight: bold;
+}
+
+.no-discount {
+    color: #555555;
+    font-size: 0.9rem;
+}
+
+.final-line {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #0B1F4B;
+}
+
+.btn-submit {
+    width: 100%;
+}
+
+.confirmation {
+    margin: 20px 0 0;
+    padding: 12px 16px;
+    background: #E6F4EA;
+    border: 2px solid #1E7E34;
+    border-radius: 8px;
+    color: #14532D;
+}
+
+.confirmation:empty {
+    display: none;
+}
+
+/* ---------- 7. Footer ---------- */
+
+.site-footer {
+    padding: 24px 16px;
+    text-align: center;
+    background: #0B1F4B;
+    color: #FFFFFF;
+}
+
+.site-footer p {
+    margin: 4px 0;
+}
+
+.site-footer span {
+    color: #E0A526;
+}
+
+/* ---------- 8. Tablet: 768px to 1199px ---------- */
+
+@media (min-width: 768px) {
+    body {
+        padding-top: 64px;       /* header is one row now */
+    }
+
+    .header-inner {
+        flex-wrap: nowrap;
+        padding: 10px 24px;
+    }
+
+    nav {
+        width: auto;
+    }
+
+    nav ul {
+        gap: 8px;
+    }
+
+    nav a {
+        padding: 8px 16px;
+    }
+
+    .hero {
+        padding: 72px 24px;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    #tours {
+        scroll-margin-top: 72px;
+    }
+
+    .tour-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));   /* two cards per row */
+    }
+}
+
+/* ---------- 9. Desktop: 1200px and above ---------- */
+
+@media (min-width: 1200px) {
+    .hero {
+        padding: 96px 24px;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+    }
+
+    .tour-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));   /* three cards per row */
+    }
+}
+
+/* Respect people who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .btn {
+        transition: none;
+    }
+}

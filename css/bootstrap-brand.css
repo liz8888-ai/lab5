@@ -1,0 +1,161 @@
+
+
+body {
+    padding-top: 72px;                       /* room for the fixed-top navbar */
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background: #FAF6EE;
+}
+
+h1,
+h2,
+h3,
+.navbar-brand {
+    font-family: Georgia, serif;
+}
+
+h1,
+h2,
+h3 {
+    color: #0B1F4B;
+}
+
+/* Navbar: Bootstrap reads these CSS variables for its colours */
+.navbar-registan {
+    --bs-navbar-color: #FFFFFF;
+    --bs-navbar-hover-color: #0B1F4B;
+    --bs-navbar-active-color: #FFFFFF;
+    background: #0B1F4B;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-registan .navbar-brand {
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+.navbar-registan .navbar-brand span {
+    color: #E0A526;
+}
+
+.navbar-registan .nav-link {
+    border-bottom: 3px solid transparent;
+}
+
+.navbar-registan .nav-link:hover {
+    background: #E0A526;
+}
+
+.navbar-registan .nav-link.active {
+    border-bottom-color: #E0A526;           /* gold indicator for the current page */
+}
+
+/* Buttons */
+.btn {
+    font-weight: bold;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn-gold {
+    --bs-btn-bg: #E0A526;
+    --bs-btn-color: #0B1F4B;
+    --bs-btn-border-color: #E0A526;
+    --bs-btn-hover-bg: #FFFFFF;
+    --bs-btn-hover-color: #0B1F4B;
+    --bs-btn-hover-border-color: #FFFFFF;
+    --bs-btn-active-bg: #F3E3B5;
+    --bs-btn-active-color: #0B1F4B;
+    --bs-btn-active-border-color: #F3E3B5;
+}
+
+.btn-navy {
+    --bs-btn-bg: #0B1F4B;
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-border-color: #0B1F4B;
+    --bs-btn-hover-bg: #E0A526;
+    --bs-btn-hover-color: #0B1F4B;
+    --bs-btn-hover-border-color: #E0A526;
+    --bs-btn-active-bg: #C48A12;
+    --bs-btn-active-color: #0B1F4B;
+    --bs-btn-active-border-color: #C48A12;
+}
+
+/* Hero */
+.hero-bs {
+    background: linear-gradient(135deg, #0B1F4B 0%, #1C4A8F 100%);
+}
+
+.hero-bs h1 {
+    color: #FFFFFF;
+}
+
+.hero-bs p {
+    max-width: 600px;
+}
+
+#tours {
+    scroll-margin-top: 80px;
+}
+
+/* Cards */
+.tour-card {
+    border: 1px solid #E3DCCB;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(11, 31, 75, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tour-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(11, 31, 75, 0.25);
+}
+
+.tour-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 140px;
+    font-size: 3.5rem;
+}
+
+.visual-tashkent {
+    background: linear-gradient(135deg, #1C4A8F, #0B1F4B);
+}
+
+.visual-samarkand {
+    background: linear-gradient(135deg, #2A8C96, #12515C);
+}
+
+.visual-khiva {
+    background: linear-gradient(135deg, #C06A2B, #7A3B12);
+}
+
+.badge-gold {
+    background: #E0A526;
+    color: #0B1F4B;
+}
+
+.price-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #0B1F4B;
+}
+
+.site-footer-bs {
+    background: #0B1F4B;
+    color: #FFFFFF;
+}
+
+.site-footer-bs span {
+    color: #E0A526;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tour-card,
+    .btn {
+        transition: none;
+    }
+}
